@@ -73,7 +73,25 @@ yueby.tools.your-tool/
 4. 发布说明会列出自上一个版本 tag 以来、改动过包内文件的所有提交。合并提交，以及只改了 `.github/` 的提交会被跳过。第一次发布会列出全部提交。
 5. vpm-listing 的流程运行后，<https://yueby.github.io/vpm-listing/> 会更新。
 
-不再需要维护 CHANGELOG 文件。提交标题建议写成面向使用者的简短句子，例如 `Fix duplicate callbacks when the window is recreated`。
+不再需要维护 CHANGELOG 文件。提交标题统一写成 `type(scope): description` 格式，描述用面向使用者的简短句子：
+
+```
+fix(window): avoid duplicate callbacks when the window is recreated
+feat(scan): add project-wide reference scan
+```
+
+发布说明会按类型分组：
+
+| 类型 | 分组标题 |
+|------|---------|
+| `feat` | Features |
+| `fix` | Bug Fixes |
+| `perf` | Performance |
+| `refactor` | Refactoring |
+| `docs` | Documentation |
+| 其他（`chore`、`style`、没有前缀等） | Other Changes |
+
+`(scope)` 可省略，写了会以粗体显示在描述前面。在类型或 scope 后加 `!`（如 `feat(scan)!: …`）表示破坏性变更。
 
 `cleanup.yml` 会删除仓库里所有的 tag 和 release，只在初始化阶段使用。
 

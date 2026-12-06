@@ -73,7 +73,25 @@ If the package is editor-only, delete `Runtime/` and remove the `references` ent
 4. The release notes list every commit since the previous version tag that changed files in the package. Merge commits and commits that only touch `.github/` are skipped. The first release lists all commits.
 5. The listing at <https://yueby.github.io/vpm-listing/> updates after its workflow runs.
 
-There is no CHANGELOG file to maintain. Write each commit subject as a short user-facing sentence, such as `Fix duplicate callbacks when the window is recreated`.
+There is no CHANGELOG file to maintain. Write commit subjects in the `type(scope): description` format, as short user-facing sentences:
+
+```
+fix(window): avoid duplicate callbacks when the window is recreated
+feat(scan): add project-wide reference scan
+```
+
+The release notes group commits by type:
+
+| Type | Section |
+|------|---------|
+| `feat` | Features |
+| `fix` | Bug Fixes |
+| `perf` | Performance |
+| `refactor` | Refactoring |
+| `docs` | Documentation |
+| anything else (`chore`, `style`, no prefix, …) | Other Changes |
+
+`(scope)` is optional and is shown in bold before the description. Add `!` after the type or scope (`feat(scan)!: …`) to mark a breaking change.
 
 `cleanup.yml` deletes every tag and release in the repository. Use it only while setting up.
 
