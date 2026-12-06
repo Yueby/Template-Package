@@ -23,7 +23,6 @@ yueby.tools.your-tool/
 ├── package.json          # Package manifest
 ├── README.md             # English readme
 ├── README_CN.md          # Chinese readme
-├── CHANGELOG.md          # Version history
 └── LICENSE               # MIT license
 ```
 
@@ -45,7 +44,7 @@ yueby.tools.your-tool/
    ```
    Add `"yueby.tools.editor-core": ">=1.0.0"` to `vpmDependencies` only if you use Editor Core.
 4. Put code in `Editor/` (and `Runtime/` if needed). Use the `Yueby.YourTool` namespace and place menu items under `Tools/YuebyTools/`.
-5. Replace this README, add a `README_CN.md`, and write the first CHANGELOG entry.
+5. Replace this README and add a `README_CN.md`.
 
 If the package is editor-only, delete `Runtime/` and remove the `references` entry from the Editor asmdef.
 
@@ -68,10 +67,13 @@ If the package is editor-only, delete `Runtime/` and remove the `references` ent
 
 ## Release process
 
-1. Update `version` in `package.json`.
-2. Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`.
-3. Run **Build Release** from the Actions tab. It creates the `.unitypackage` and `.zip` and a GitHub Release from the changelog entry.
-4. The listing at <https://yueby.github.io/vpm-listing/> updates after its workflow runs.
+1. Commit your changes with clear messages. The commit subjects become the release notes.
+2. Update `version` in `package.json`.
+3. Run **Build Release** from the Actions tab. It creates the `.unitypackage` and `.zip` and a GitHub Release.
+4. The release notes list every commit since the previous version tag that changed files in the package. Merge commits and commits that only touch `.github/` are skipped. The first release lists all commits.
+5. The listing at <https://yueby.github.io/vpm-listing/> updates after its workflow runs.
+
+There is no CHANGELOG file to maintain. Write each commit subject as a short user-facing sentence, such as `Fix duplicate callbacks when the window is recreated`.
 
 `cleanup.yml` deletes every tag and release in the repository. Use it only while setting up.
 

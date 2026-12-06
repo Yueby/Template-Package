@@ -23,7 +23,6 @@ yueby.tools.your-tool/
 ├── package.json          # 包清单
 ├── README.md             # 英文说明
 ├── README_CN.md          # 中文说明
-├── CHANGELOG.md          # 版本记录
 └── LICENSE               # MIT 许可证
 ```
 
@@ -45,7 +44,7 @@ yueby.tools.your-tool/
    ```
    只有用到 Editor Core 时，才在 `vpmDependencies` 里加 `"yueby.tools.editor-core": ">=1.0.0"`。
 4. 代码放进 `Editor/`（需要时再用 `Runtime/`），命名空间用 `Yueby.YourTool`，菜单放在 `Tools/YuebyTools/` 下。
-5. 替换这份 README，补一份 `README_CN.md`，并写好第一条 CHANGELOG。
+5. 替换这份 README，并补一份 `README_CN.md`。
 
 纯编辑器的包，删除 `Runtime/`，并去掉 Editor asmdef 里的 `references` 项。
 
@@ -68,10 +67,13 @@ yueby.tools.your-tool/
 
 ## 发布流程
 
-1. 修改 `package.json` 里的 `version`。
-2. 在 `CHANGELOG.md` 里添加 `## [x.y.z] - YYYY-MM-DD` 一节。
-3. 在 Actions 页面运行 **Build Release**，它会生成 `.unitypackage`、`.zip`，并根据更新日志创建 GitHub Release。
-4. vpm-listing 的流程运行后，<https://yueby.github.io/vpm-listing/> 会更新。
+1. 用清晰的提交信息提交改动，提交标题会直接变成发布说明。
+2. 修改 `package.json` 里的 `version`。
+3. 在 Actions 页面运行 **Build Release**，它会生成 `.unitypackage`、`.zip`，并创建 GitHub Release。
+4. 发布说明会列出自上一个版本 tag 以来、改动过包内文件的所有提交。合并提交，以及只改了 `.github/` 的提交会被跳过。第一次发布会列出全部提交。
+5. vpm-listing 的流程运行后，<https://yueby.github.io/vpm-listing/> 会更新。
+
+不再需要维护 CHANGELOG 文件。提交标题建议写成面向使用者的简短句子，例如 `Fix duplicate callbacks when the window is recreated`。
 
 `cleanup.yml` 会删除仓库里所有的 tag 和 release，只在初始化阶段使用。
 
