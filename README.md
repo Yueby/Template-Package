@@ -1,141 +1,84 @@
-# Unity Package Template
+# Yueby Package Template
 
-A professional template for creating Unity packages with standardized structure and workflows.
+A template for creating Yueby VPM tool packages with a standard layout and an automated release workflow.
 
 ## Features
 
-- 📁 Standard Unity Package Layout
-- 🔄 Automated GitHub Release Workflow
-- 📦 Complete Package Configuration
-- 🛠 Pre-configured Assembly Definitions
-- 📝 Comprehensive Documentation Structure
+- Standard Unity package layout (`Runtime/`, `Editor/`, `Documentation~/`)
+- `yueby.tools.*` naming for packages and assembly definitions
+- Release workflow that builds a `.unitypackage` and `.zip` and publishes a GitHub Release
+- Release workflow can trigger the [vpm-listing](https://github.com/Yueby/vpm-listing) workflow after a release
+- Bilingual README (English and Chinese)
 
-## Directory Structure
+## Directory structure
 
 ```
-com.template.package/
-├── Runtime/             # Runtime code
-├── Editor/              # Editor-specific code
-├── Documentation~/      # Package documentation
-├── .github/            # GitHub configurations
-│   └── workflows/      # GitHub Actions
-├── package.json        # Package manifest
-├── README.md           # Package documentation
-├── CHANGELOG.md        # Version history
-└── LICENSE            # MIT license
+yueby.tools.your-tool/
+├── Runtime/              # Runtime code (delete if the package is editor-only)
+│   └── yueby.tools.your-tool.Runtime.asmdef
+├── Editor/               # Editor-only code
+│   └── yueby.tools.your-tool.Editor.asmdef
+├── Documentation~/       # Optional longer documentation
+├── .github/workflows/    # release.yml and cleanup.yml
+├── package.json          # Package manifest
+├── README.md             # English readme
+├── README_CN.md          # Chinese readme
+├── CHANGELOG.md          # Version history
+└── LICENSE               # MIT license
 ```
 
-## Quick Start
+## Create a package from this template
 
-### Creating Your Package
-
-1. Click "Use this template" to create a new repository
-2. Clone your new repository
-3. Open the project in Unity
-
-### Package Configuration
-
-1. Update `package.json`:
+1. Click **Use this template** on GitHub, or copy this folder into `Packages/`.
+2. Rename every `yueby.tools.template-package` and `template-package` to your package id, for example `yueby.tools.your-tool`. This covers the folder, `package.json`, both `.asmdef` files and their `references`.
+3. Update `package.json`:
    ```json
    {
-     "name": "com.company.package-name",    // Unique package identifier
-     "displayName": "Package Display Name", // Name in Package Manager
-     "version": "1.0.0",                   // Semantic versioning
-     "unity": "2022.3",                    // Minimum Unity version
-     "description": "Package description",  // Brief description
-     "author": {
-       "name": "Your Name",
-       "email": "your.email@example.com"
-     }
+     "name": "yueby.tools.your-tool",
+     "displayName": "◆ Your Tool",
+     "version": "1.0.0",
+     "unity": "2022.3",
+     "description": "What the tool does.",
+     "keywords": ["yueby", "tool", "your-tool", "yueby tools"],
+     "vpmDependencies": {}
    }
    ```
+   Add `"yueby.tools.editor-core": ">=1.0.0"` to `vpmDependencies` only if you use Editor Core.
+4. Put code in `Editor/` (and `Runtime/` if needed). Use the `Yueby.YourTool` namespace and place menu items under `Tools/YuebyTools/`.
+5. Replace this README, add a `README_CN.md`, and write the first CHANGELOG entry.
 
-2. Configure Assembly Definitions:
-   - Runtime: `Runtime/com.company.package-name.Runtime.asmdef`
-   - Editor: `Editor/com.company.package-name.Editor.asmdef`
+If the package is editor-only, delete `Runtime/` and remove the `references` entry from the Editor asmdef.
 
-### GitHub Setup
+## GitHub setup
 
-1. Configure repository settings:
-   - Navigate to Settings > Secrets and variables > Actions
-   - Add variable: `PACKAGE_NAME` = `com.company.package-name`
-
-2. Configure PAT for workflow triggers:
-   - Create a Personal Access Token (PAT):
-     1. Go to GitHub Settings > Developer settings > Personal access tokens
-     2. Select "Tokens (classic)"
-     3. Click "Generate new token (classic)"
-     4. Set description and expiration (90 days recommended)
-     5. Select only the `workflow` permission
-   
-   - Add PAT secret:
-     1. Go to repository Settings > Secrets and variables > Actions
-     2. Add new secret named `PAT`
-     3. Value format (JSON):
+1. In the repository, open **Settings → Secrets and variables → Actions → Variables** and add `PACKAGE_NAME` = `yueby.tools.your-tool`.
+2. Optional: to trigger the vpm-listing build after a release, add a `PAT` secret:
+   - Create a classic personal access token with only the `workflow` scope.
+   - Add a secret named `PAT` with this JSON value:
      ```json
      {
        "token": "your_pat_token",
        "targets": [
-         {
-           "repo": "target-repo-name",
-           "workflow": "workflow-file.yml"
-         }
+         { "repo": "vpm-listing", "workflow": "build-listing.yml" }
        ]
      }
      ```
+   Without `PAT`, the release still succeeds and the trigger step is skipped.
+3. Add the repository to `githubRepos` in `source.json` of [vpm-listing](https://github.com/Yueby/vpm-listing).
 
-3. Available GitHub Actions:
-   - **Release Workflow** (`release.yml`)
-     - Automatically creates Unity package and GitHub release
-     - Generates release from CHANGELOG.md
-     - Creates both .unitypackage and .zip formats
-     - Can trigger other repository workflows after release
-     - Triggered manually from Actions tab
+## Release process
 
-   - **Cleanup Workflow** (`cleanup.yml`)
-     - Helps manage repository releases and tags
-     - Can remove all releases and tags when needed
-     - Useful for development and maintenance
-     - Triggered manually from Actions tab
+1. Update `version` in `package.json`.
+2. Add a `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`.
+3. Run **Build Release** from the Actions tab. It creates the `.unitypackage` and `.zip` and a GitHub Release from the changelog entry.
+4. The listing at <https://yueby.github.io/vpm-listing/> updates after its workflow runs.
 
-### Development Workflow
-
-1. **Code Organization**
-   - Runtime code → `Runtime/`
-   - Editor tools → `Editor/`
-
-2. **Documentation**
-   - API documentation → `Documentation~/`
-   - Update README.md
-   - Maintain CHANGELOG.md
-
-3. **Release Process**
-   - Update version in package.json
-   - Update CHANGELOG.md with new version
-   - Run Release workflow from GitHub Actions
-   - Automated package and release creation
-   - Automatically triggers configured workflows in other repositories
-
-## Installation Methods
-
-### Via Unity Package Manager
-
-1. Open Package Manager window
-2. Click "+" button
-3. Select "Add package from git URL"
-4. Enter: `https://github.com/Yueby/Template-Package.git`
-
-### Manual Installation
-
-1. Clone repository
-2. In Package Manager, click "Add package from disk"
-3. Select the package folder
+`cleanup.yml` deletes every tag and release in the repository. Use it only while setting up.
 
 ## Requirements
 
-- Unity 2022.3.22f1 or higher
-- Git
+- Unity 2022.3 or higher
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. 
+MIT, see [LICENSE](LICENSE).

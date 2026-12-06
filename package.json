@@ -1,20 +1,19 @@
 {
-  "name": "com.template.package",
-  "displayName": "Template Package",
+  "name": "yueby.tools.template-package",
+  "displayName": "◆ Template Package",
   "version": "1.0.0",
   "unity": "2022.3",
-  "description": "A template package for Unity package development",
+  "description": "A template package for Yueby Unity tools.",
   "author": {
-    "name": "Your Name",
-    "email": "you@email.com"
+    "name": "Yueby",
+    "email": "yueby_sp@qq.com"
   },
   "keywords": [
-    "unity",
-    "package",
-    "template",
-    "development"
+    "yueby",
+    "tool",
+    "template-package",
+    "yueby tools"
   ],
   "unityRelease": "22f1",
-  "vpmDependencies": {
-  }
-} 
+  "vpmDependencies": {}
+}

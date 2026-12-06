@@ -1,8 +1,12 @@
 {
-    "name": "com.template.package.Runtime",
-    "rootNamespace": "",
-    "references": [],
-    "includePlatforms": [],
+    "name": "yueby.tools.template-package.Editor",
+    "rootNamespace": "Yueby.TemplatePackage",
+    "references": [
+        "yueby.tools.template-package.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
@@ -11,4 +15,4 @@
     "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false
-} 
+}
